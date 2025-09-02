@@ -1,0 +1,8 @@
+./SK.c: ../SK.mod
+	@printf " -> $(C_GREEN)NMODL$(C_RESET) $<\\n"
+	(cd "..";  MODLUNIT=$(NRNUNITS) $(NOCMODL) "SK.mod" -o "/Users/elenemchedlishvili/Desktop/Mymodel/examples/RC/biophys/mod/SK/arm64")
+
+./SK.o: ./SK.c
+	@printf " -> $(C_GREEN)Compiling$(C_RESET) $<\\n"
+	$(COMPILE) -I".." $(INCLUDES) -fPIC -c $< -o $@
+
